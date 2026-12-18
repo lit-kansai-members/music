@@ -194,6 +194,7 @@ export class LitNavYears extends LitElement {
           const color = COLORS[index % COLORS.length];
           const sortedEvents = [..._events].sort((a, b) => {
             const getSeasonRank = (name: string) => {
+              if (name.includes('Xmas')) return 5;
               if (name.includes('Winter')) return 4;
               if (name.includes('Autumn')) return 3;
               if (name.includes('Summer')) return 2;
