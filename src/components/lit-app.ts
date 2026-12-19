@@ -412,6 +412,7 @@ export class LitMusicApp extends LitElement {
     for (const [year, events] of sortedYearsData) {
       const sortedEvents = [...events].sort((a, b) => {
         const getSeasonRank = (name: string) => {
+          if (name.includes('Xmas')) return 5;
           if (name.includes('Winter')) return 4;
           if (name.includes('Autumn')) return 3;
           if (name.includes('Summer')) return 2;
@@ -570,6 +571,7 @@ export class LitMusicApp extends LitElement {
         ${sortedYears.map(([year, events]) => {
           const sortedEvents = [...events].sort((a, b) => {
             const getSeasonRank = (name: string) => {
+              if (name.includes('Xmas')) return 5;
               if (name.includes('Winter')) return 4;
               if (name.includes('Autumn')) return 3;
               if (name.includes('Summer')) return 2;
